@@ -6,14 +6,14 @@ public class LinearSearch {
         int array[] = {1,2,10,12,13,18,14};
         int target= sc.nextInt() ;
         sc.close();
-        int index =1;
+        int index =-1;
         boolean isFound =false;
 
         for(int i = 0;i<array.length;i++){
         if(target == array[i]){
             index = i;
             isFound = true;
-        
+     
 
         }
      
