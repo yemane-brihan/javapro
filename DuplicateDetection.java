@@ -5,22 +5,34 @@ public class DuplicateDetection {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         int array[] = new int[10];
-      
 
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < array.length; i++) {
             array[i] = sc.nextInt();
-            for (int j = 1; j < 3; j++) {
-                if (array[i] == array[j]) {
-                    System.out.println("value already exist");
 
+        }
+        boolean isDuplicated = false;
+        int duplicate = 0;
+
+        for (int i = 0; i < array.length - 1; i++) {
+            int count = 0;
+            isDuplicated = false;
+            for (int j = i + 1; j < array.length; j++) {
+                if (array[i] == array[j]) {
+                    count++;
+                    isDuplicated = true;
+                    duplicate = array[j];
+
+                    break;
                 }
             }
 
+            if (isDuplicated) {
+                System.out.println(duplicate + "found " + count + " times");
+
+            } else
+                System.out.println("No duplicate");
         }
 
-        System.out.println("The output of the ");
-        for (int i = 0; i < 10; i++)
-            System.out.println(array[i]);
         sc.close();
     }
 }
