@@ -38,16 +38,24 @@ public class ATM {
         }
     }
 
+  
     public static void main(String[] args) {
         ATM atm = new ATM();
         Scanner sc = new Scanner(System.in);
 
-        int choice;
+        int choice=0;
 
         do {
             atm.displayMenu();
             System.out.print("Enter your choice: ");
-            choice = sc.nextInt();
+        if(sc.hasNextInt()){
+              choice = sc.nextInt();
+
+        }
+          else{
+            System.out.println("Please enter interget");
+            sc.nextInt();
+          }
 
             switch (choice) {
                 case 1:
